@@ -37,7 +37,7 @@ export function Navbar({ links }: { links: NavLink[] }) {
           <Monogram className="h-10 w-10" />
         </a>
 
-        <ul className="hidden items-center gap-9 md:flex">
+        <ul className="hidden items-center gap-9 lg:flex">
           {links.map((l) => (
             <li key={l.href}>
               <a href={l.href} className="eyebrow text-pearl/85 transition-colors hover:text-champagne">
@@ -49,7 +49,7 @@ export function Navbar({ links }: { links: NavLink[] }) {
 
         <button
           type="button"
-          className="relative z-[60] -mr-2 flex h-11 w-11 items-center justify-center text-pearl md:hidden"
+          className="relative z-[60] -mr-2 flex h-11 w-11 items-center justify-center text-pearl lg:hidden"
           aria-expanded={open}
           aria-controls="menu-mobile"
           aria-label={open ? site.nav.closeMenu : site.nav.openMenu}
@@ -63,7 +63,7 @@ export function Navbar({ links }: { links: NavLink[] }) {
         {open && (
           <m.div
             id="menu-mobile"
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-night md:hidden"
+            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-night lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

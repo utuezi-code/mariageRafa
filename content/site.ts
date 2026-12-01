@@ -89,6 +89,7 @@ export const site = {
     home: "Accueil",
     invitation: "Invitation",
     programme: "Programme",
+    uniform: "Uniforme",
     rsvp: "RSVP",
     story: "Notre histoire",
     gallery: "Galerie",
@@ -200,6 +201,16 @@ export const site = {
 
   /** Bandeau dress code global : masqué tant qu'il vaut null. TODO_MARIES */
   dressCode: null as { label: string; value: string } | null, // ex. { label: "Dress code", value: "…" }
+
+  /** Uniforme (pagne) des invités : masqué si `enabled` vaut false */
+  uniform: {
+    enabled: true,
+    eyebrow: "Pour les invités",
+    title: "Uniforme des invités",
+    priceLabel: "Coût",
+    // TODO_MARIES — devise à confirmer (FCFA supposé)
+    price: "2 000 FCFA",
+  },
 
   programme: {
     title: "Programme de la journée",
@@ -326,6 +337,15 @@ export const site = {
   media: {
     hero: null as SiteImage | null, // { src: "/images/hero.webp", alt: "…", width, height, blurDataURL }
     story: null as SiteImage | null,
+    /** Photo de l'uniforme des invités */
+    uniform: {
+      src: "/images/uniforme.webp",
+      alt: "Un homme et une femme vêtus du pagne de l'uniforme, motifs floraux bleu, crème et turquoise",
+      width: 712,
+      height: 774,
+      blurDataURL:
+        "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwAgCdASoPABAAA4BaJZACdH8EwADlFPSepmeDRVengAD5LDORHrN1ttOVER7Q35QLnVE//mbDKWsiXqTJGRPHfbheoRFtdSZtX7mo/U+tJBf6dngSlN9lsms3dyLThMjyw6kJIGamC2w2DXBZ8cTDNWp0xndceAmzvP45Fnn3jYAA",
+    } as SiteImage | null,
     gallery: [] as SiteImage[],
     ogImage: null as SiteImage | null, // sinon image générée avec le monogramme
   },

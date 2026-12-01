@@ -8,6 +8,7 @@ import { Navbar, type NavLink } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { Invitation } from "@/components/sections/Invitation";
 import { DressCode } from "@/components/sections/DressCode";
+import { Uniform } from "@/components/sections/Uniform";
 import { Programme } from "@/components/sections/Programme";
 import { Rsvp } from "@/components/sections/Rsvp";
 import { Story } from "@/components/sections/Story";
@@ -29,12 +30,15 @@ export function HomePage({ state, media = site.media, demo = false }: { state: S
   const galleryFirst = after && optional.gallery;
   const showEnvelope = site.envelope.enabled && !after;
 
+  const showUniform = site.uniform.enabled && !after;
+
   const n = site.nav;
   const links: NavLink[] = [
     { href: "#accueil", label: n.home },
     ...(galleryFirst ? [{ href: "#galerie", label: n.gallery }] : []),
     ...(optional.story ? [{ href: "#histoire", label: n.story }] : []),
     { href: "#invitation", label: n.invitation },
+    ...(showUniform ? [{ href: "#uniforme", label: n.uniform }] : []),
     { href: "#programme", label: n.programme },
     ...(optional.gallery && !galleryFirst ? [{ href: "#galerie", label: n.gallery }] : []),
     ...(showRsvp ? [{ href: "#rsvp", label: n.rsvp }] : []),
@@ -61,6 +65,7 @@ export function HomePage({ state, media = site.media, demo = false }: { state: S
         {optional.story && <Story image={media.story} />}
         <Invitation />
         <DressCode />
+        {showUniform && <Uniform image={media.uniform} />}
         <Programme phase={phase} />
         {optional.gallery && !galleryFirst && <Gallery images={media.gallery} />}
         {showRsvp && <Rsvp open={rsvpOpen} />}
