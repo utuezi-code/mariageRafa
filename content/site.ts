@@ -218,7 +218,7 @@ export const site = {
       { time: "08:30", label: "Mariage civil à la mairie de Banfora", icon: "landmark" },
       { time: "11:00", label: "Lunch dans la famille KABRE, secteur 15, Tatana", icon: "utensils" },
       { time: "14:30", label: "Mosquée Sako, secteur 7", icon: "mosque" },
-      { time: "15:30", label: "Djandjoba et Tchembélé", icon: "drum" },
+      { time: "18:30", label: "Tchembélé", icon: "drum" },
     ] as ProgrammeStep[],
     pending: "Le programme détaillé sera dévoilé très bientôt.",
     // PROPOSITION (optionnelle) — mettre null pour la masquer

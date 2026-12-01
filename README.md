@@ -32,7 +32,7 @@ Toutes ces valeurs sont dans **`content/site.ts`** (recherchez `TODO_MARIES`), s
 | 1 | Année du mariage (le faire-part dit « 24 Décembre ») et nom complet de la mariée | `identity` | Jeudi 24 décembre 2026 · « Sirima Aichatou » |
 | 2 | Liens Google Maps (mairie de Banfora, famille KABRE, mosquée Sako) | `events[*].mapsUrl` | `null` → pas de bouton « Itinéraire » |
 | 3 | Dress code de chaque moment | `events[*].dressCode` | `null` → non affiché |
-| 4 | Lieu de « Djandjoba et Tchembélé » (si une carte doit apparaître) | `programme.steps` / `events` | présent dans le programme uniquement |
+| 4 | Lieu du « Tchembélé » de 18h30 (si une carte doit apparaître) | `programme.steps` / `events` | présent dans le programme uniquement |
 | 7 | Dress code général (bandeau) | `dressCode` | `null` → bandeau masqué |
 | 8 | Verset ou citation (optionnel) | `hero.verse` | aucun |
 | 9 | **Date limite** des confirmations | `rsvp.text`, `rsvp.deadlineDefault` **et** variable Vercel `RSVP_DEADLINE` | Proposition : 8 décembre 2026 |
