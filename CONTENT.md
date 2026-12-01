@@ -3,7 +3,7 @@
 > **Mise à jour (faire-part reçu des mariés)** — ces informations remplacent les valeurs ci-dessous :
 > - Prénoms : **Adama & Aichatou** ; date : **24 décembre (2026)** ; lieu : **Banfora**
 > - « Les familles **GANSORE, ZEBRET, SIRIMA et SOULAMA** vous invitent à l'union de leurs enfants. »
-> - Programme : 08h30 Mariage civil à la mairie de Banfora · 11h00 Lunch dans la famille KABRE, secteur 15, Tatana · 14h30 Mosquée Sako, secteur 7 · 18h30 Tchembélé (mis à jour : remplace « 15h30 Djandjoba et Tchembélé »)
+> - Programme : 08h30 Mariage civil à la mairie de Banfora · 11h00 Lunch dans la famille KABRE, secteur 15, Tatana · 14h30 Mosquée Sako, secteur 7 · 15h30 Djandjoba · 18h30 Tchembélé (mis à jour)
 > - NB : « Compte tenu de notre déplacement prochain à Abidjan, nous vous prions de ne pas vous encombrer de cadeaux. Pour ceux qui souhaitent nous faire plaisir, une enveloppe ou un dépôt sur notre numéro ou sur le 22667195474 sera chaleureusement apprécié. »
 
 > Les mariés n'ont pas encore fourni de texte. Les éléments marqués **PROPOSITION** sont des textes par défaut à faire valider. Les `TODO_MARIES` sont des informations manquantes. Ne rien inventer d'autre.
