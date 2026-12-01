@@ -39,23 +39,31 @@ export function Gallery({ images }: { images: SiteImage[] }) {
       <GeometricPattern id="pattern-gallery" opacity={0.05} />
       <div className="relative z-[2] mx-auto max-w-6xl">
         <SectionTitle title={g.title} />
-        <div className="mt-14 columns-2 gap-3 md:columns-3 md:gap-5">
-          {images.map((img, i) => (
-            <Reveal key={img.src} delay={(i % 3) * 0.08} className="mb-3 break-inside-avoid md:mb-5">
-              <button type="button" onClick={() => setIndex(i)} className="group block w-full overflow-hidden" aria-label={img.alt}>
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  width={img.width}
-                  height={img.height}
-                  sizes="(min-width: 768px) 33vw, 50vw"
-                  placeholder={img.blurDataURL ? "blur" : "empty"}
-                  blurDataURL={img.blurDataURL}
-                  className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]"
-                />
-              </button>
-            </Reveal>
-          ))}
+        {/* grille éditoriale : portraits côte à côte, paysages sur toute la largeur — aucun vide */}
+        <div className="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-3 md:gap-5">
+          {images.map((img, i) => {
+            const landscape = img.width > img.height;
+            return (
+              <Reveal key={img.src} delay={(i % 2) * 0.1} className={landscape ? "col-span-2" : ""}>
+                <button
+                  type="button"
+                  onClick={() => setIndex(i)}
+                  className={`group relative block w-full overflow-hidden ${landscape ? "aspect-[3/2]" : "aspect-[4/5]"}`}
+                  aria-label={img.alt}
+                >
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    sizes={landscape ? "(min-width: 896px) 896px, 100vw" : "(min-width: 896px) 448px, 50vw"}
+                    placeholder={img.blurDataURL ? "blur" : "empty"}
+                    blurDataURL={img.blurDataURL}
+                    className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </button>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
 

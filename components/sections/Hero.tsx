@@ -55,7 +55,12 @@ export function Hero({ phase, rsvpOpen, image }: { phase: Phase; rsvpOpen: boole
 
         <OgiveArch image={image} priority className="w-full max-w-[22rem] md:max-w-[34rem]">
           <div className="flex flex-col items-center px-6 pb-12 pt-14 md:px-10 md:pb-16 md:pt-20">
-            <Monogram play="mount" delay={0.3} className="h-24 w-24 md:h-28 md:w-28" />
+            {image ? (
+              // avec photo : les visages restent dégagés, le texte commence sous eux
+              <div aria-hidden="true" className="h-[17rem] md:h-[24rem]" />
+            ) : (
+              <Monogram play="mount" delay={0.3} className="h-24 w-24 md:h-28 md:w-28" />
+            )}
 
             {after ? (
               <RevealLines

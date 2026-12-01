@@ -39,9 +39,9 @@ Toutes ces valeurs sont dans **`content/site.ts`** (recherchez `TODO_MARIES`), s
 | 10 | Nombre maximum de personnes par réponse | `rsvp.maxGuests` | `5` |
 | 11 | Contacts (nom + WhatsApp) | `rsvp.contacts` | vide → bloc masqué |
 | 12 | Notre histoire (texte + 1 photo) | `story` + `media.story` | désactivée |
-| 13 | Galerie (6 à 12 photos) | `gallery.enabled` + `media.gallery` | désactivée |
+| 13 | Galerie (6 à 12 photos) | `gallery.enabled` + `media.gallery` | 3 photos (activée) — en ajouter d'autres si souhaité |
 | 15 | FAQ | `faq` | désactivée |
-| 16 | Photo principale du couple (hero, dans l'arche) | `media.hero` | aucune → hero typographique |
+| 16 | Photo principale du couple (hero, dans l'arche) | `media.hero` | ✅ photo en tenue violette (debout) |
 | 17 | (Optionnel) image de partage WhatsApp | `media.ogImage` | aucune → image générée avec le monogramme |
 | 18 | Nom de domaine personnalisé | Vercel | `*.vercel.app` |
 | 19 | Mot de passe de l'espace admin | variable Vercel `ADMIN_PASSWORD` | à choisir |

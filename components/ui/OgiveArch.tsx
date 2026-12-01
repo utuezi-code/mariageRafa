@@ -49,11 +49,11 @@ export function OgiveArch({
             fill
             priority={priority}
             sizes="(min-width: 768px) 560px, 92vw"
-            className="object-cover"
+            className="object-cover object-[50%_12%]"
             placeholder={image.blurDataURL ? "blur" : "empty"}
             blurDataURL={image.blurDataURL}
           />
-          {overlay && <div className="absolute inset-0 bg-gradient-to-b from-night/30 via-night/55 to-night/90" />}
+          {overlay && <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(26,16,51,0.05)_0%,rgba(26,16,51,0.15)_38%,rgba(26,16,51,0.75)_62%,rgba(26,16,51,0.95)_100%)]" />}
         </div>
       ) : null}
 

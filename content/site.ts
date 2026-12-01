@@ -305,7 +305,7 @@ export const site = {
   },
 
   gallery: {
-    enabled: false,
+    enabled: true,
     title: "Galerie",
     close: "Fermer",
     previous: "Photo précédente",
@@ -335,7 +335,13 @@ export const site = {
   /* ---------------------------------------------------------------- */
 
   media: {
-    hero: null as SiteImage | null, // { src: "/images/hero.webp", alt: "…", width, height, blurDataURL }
+    hero: {
+      src: "/images/couple-violet-debout.webp",
+      alt: "Adama et Aichatou en tenue violette, elle debout, lui assis sur un tabouret",
+      width: 863,
+      height: 1080,
+      blurDataURL: "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABQAgCdASoNABAAA4BaJYgCw7YwTmp6zlvRmYAA/uc/eFdqqt12QZ5SuBOBYcFQcaet9Q4F5zjBqMWaKnmJcqc7XACaySCu4bJ7ZUt8Q2CLNymeXvTLBBjtp9k5xwAA",
+    } as SiteImage | null,
     story: null as SiteImage | null,
     /** Photo de l'uniforme des invités */
     uniform: {
@@ -346,7 +352,29 @@ export const site = {
       blurDataURL:
         "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwAgCdASoPABAAA4BaJZACdH8EwADlFPSepmeDRVengAD5LDORHrN1ttOVER7Q35QLnVE//mbDKWsiXqTJGRPHfbheoRFtdSZtX7mo/U+tJBf6dngSlN9lsms3dyLThMjyw6kJIGamC2w2DXBZ8cTDNWp0xndceAmzvP45Fnn3jYAA",
     } as SiteImage | null,
-    gallery: [] as SiteImage[],
+    gallery: [
+      {
+        src: "/images/couple-violet-debout.webp",
+        alt: "Adama et Aichatou en tenue violette, elle debout, lui assis sur un tabouret",
+        width: 863,
+        height: 1080,
+        blurDataURL: "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABQAgCdASoNABAAA4BaJYgCw7YwTmp6zlvRmYAA/uc/eFdqqt12QZ5SuBOBYcFQcaet9Q4F5zjBqMWaKnmJcqc7XACaySCu4bJ7ZUt8Q2CLNymeXvTLBBjtp9k5xwAA",
+      },
+      {
+        src: "/images/couple-plage.webp",
+        alt: "Adama et Aichatou enlacés au bord de la mer",
+        width: 810,
+        height: 1080,
+        blurDataURL: "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAQCdASoMABAAA4BaJQBOgCLOBZTRyQAA/uq7HvxDl9pDFtqe65/3ETvLlpcJDHHZUh6Mt/OaTCM4kR+kPCLRsr/Y7Z9I38z0LSFuOdBn/ckZulkcVR+WKI3K0jQA",
+      },
+      {
+        src: "/images/couple-violet-assis.webp",
+        alt: "Adama et Aichatou en tenue violette, assis main dans la main",
+        width: 1080,
+        height: 719,
+        blurDataURL: "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQAAsAA4BaJZACdAD1kvbW47kgAP7e5uoFRSYojiUkXFG6YVXHrGKF5T1Hz/eZgduAA+a7YhCdVDcuEosQmEYtxGbUpLHfFJdpZwTy5inOyPqqugAAAA==",
+      },
+    ] as SiteImage[],
     ogImage: null as SiteImage | null, // sinon image générée avec le monogramme
   },
 };
