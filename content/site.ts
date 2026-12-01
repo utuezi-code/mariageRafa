@@ -206,7 +206,7 @@ export const site = {
   uniform: {
     enabled: true,
     eyebrow: "Pour les invités",
-    title: "Uniforme des invités",
+    title: "Uniforme de Tchembélé",
     priceLabel: "Coût",
     // TODO_MARIES — devise à confirmer (FCFA supposé)
     price: "2 000 FCFA",
