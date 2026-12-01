@@ -29,7 +29,7 @@ export type WeddingEvent = {
   /** false = événement masqué partout (carte, RSVP, calendrier) */
   enabled: boolean;
   title: string;
-  /** Heure de début, format "HH:MM" (heure d'Abidjan), ou null si inconnue */
+  /** Heure de début, format "HH:MM" (heure locale, UTC+0), ou null si inconnue */
   time: string | null;
   /** Heure de fin "HH:MM", utilisée seulement pour le fichier calendrier (sinon début + 2 h) */
   endTime: string | null;
@@ -42,6 +42,7 @@ export type WeddingEvent = {
 
 export type ProgrammeIcon =
   | "mosque"
+  | "drum"
   | "landmark"
   | "rings"
   | "camera"
@@ -62,25 +63,25 @@ export type Contact = { name: string; whatsapp: string }; // whatsapp au format 
 export const site = {
   identity: {
     groom: "Gansoré Adama",
-    bride: "Sirima Aïcha",
+    bride: "Sirima Aichatou",
     monogram: "A&A",
-    // TODO_MARIES — prénoms d'affichage à confirmer (ou surnoms)
+    // Prénoms et date tels qu'ils figurent sur le faire-part
     groomFirstName: "Adama",
-    brideFirstName: "Aïcha",
-    displayNames: "Adama & Aïcha",
-    // TODO_MARIES — confirmer que la date et le jour sont exacts
-    dateLong: "Mardi 22 décembre 2026",
-    dateShort: "22.12.2026",
-    city: "Abidjan",
-    timezone: "Africa/Abidjan",
-    /** Jour du mariage (date locale Abidjan = UTC) */
-    weddingDay: "2026-12-22",
+    brideFirstName: "Aichatou",
+    displayNames: "Adama & Aichatou",
+    dateLong: "Jeudi 24 décembre 2026",
+    dateShort: "24.12.2026",
+    city: "Banfora",
+    /** Banfora (Burkina Faso) est en UTC+0 toute l'année, comme Abidjan */
+    timezone: "Africa/Ouagadougou",
+    /** Jour du mariage (date locale = UTC) */
+    weddingDay: "2026-12-24",
     /** Cible du compte à rebours si aucun horaire n'est encore connu (sinon : première heure connue) */
-    countdownFallback: "2026-12-22T08:00:00Z",
+    countdownFallback: "2026-12-24T08:00:00Z",
   },
 
   meta: {
-    title: "Adama & Aïcha — 22 décembre 2026",
+    title: "Adama & Aichatou — 24 décembre 2026",
     description: "Nous nous marions. Vous êtes invités à célébrer notre union.",
   },
 
@@ -119,6 +120,12 @@ export const site = {
       translit: "Bismillah ar-Rahman ar-Rahim",
     },
     verse: null as Verse | null, // TODO_MARIES (optionnel) — { text: "« … »", reference: "…" }
+    /** Faire-part : les familles qui invitent */
+    families: {
+      intro: "Les familles",
+      names: "GANSORE, ZEBRET, SIRIMA et SOULAMA",
+      outro: "vous invitent à l'union de leurs enfants.",
+    },
     title: "Nous nous marions",
     cta: "Confirmer ma présence",
     privacyNote: "Merci de ne pas partager ce lien.",
@@ -131,8 +138,7 @@ export const site = {
 
   invitation: {
     title: "Nous nous disons Oui",
-    // PROPOSITION
-    text: "Adama & Aïcha ont la joie de vous inviter à célébrer leur union le mardi 22 décembre 2026.",
+    text: "Les familles GANSORE, ZEBRET, SIRIMA et SOULAMA vous invitent à l'union de leurs enfants, Adama & Aichatou, le jeudi 24 décembre 2026.",
     pending: "Horaire et lieu communiqués prochainement.",
     labels: {
       time: "Heure",
@@ -152,44 +158,43 @@ export const site = {
    */
   events: [
     {
-      id: "mosquee",
-      type: "religieux",
-      enabled: true,
-      title: "Cérémonie religieuse",
-      time: null, // TODO_MARIES — ex. "08:00"
-      endTime: null,
-      place: null, // TODO_MARIES
-      address: null, // TODO_MARIES
-      mapsUrl: null, // TODO_MARIES
-      dressCode: null, // TODO_MARIES
-      icon: "mosque",
-    },
-    {
       id: "mairie",
       type: "civil",
       enabled: true,
       title: "Mariage civil",
-      time: null, // TODO_MARIES
+      time: "08:30",
       endTime: null,
-      place: null, // TODO_MARIES — « Mairie de … »
-      address: null, // TODO_MARIES
-      mapsUrl: null, // TODO_MARIES
+      place: "Mairie de Banfora",
+      address: null,
+      mapsUrl: null, // TODO_MARIES — lien Google Maps
       dressCode: null, // TODO_MARIES
       icon: "landmark",
     },
     {
-      // Réception à confirmer : passer `enabled` à true quand elle est fixée
-      id: "reception",
+      id: "lunch",
       type: "reception",
-      enabled: false,
-      title: "Réception",
-      time: null, // TODO_MARIES
+      enabled: true,
+      title: "Lunch",
+      time: "11:00",
       endTime: null,
-      place: null, // TODO_MARIES
-      address: null, // TODO_MARIES
+      place: "Dans la famille KABRE",
+      address: "Secteur 15, Tatana",
       mapsUrl: null, // TODO_MARIES
       dressCode: null, // TODO_MARIES
       icon: "utensils",
+    },
+    {
+      id: "mosquee",
+      type: "religieux",
+      enabled: true,
+      title: "Cérémonie religieuse",
+      time: "14:30",
+      endTime: null,
+      place: "Mosquée Sako",
+      address: "Secteur 7",
+      mapsUrl: null, // TODO_MARIES
+      dressCode: null, // TODO_MARIES
+      icon: "mosque",
     },
   ] as WeddingEvent[],
 
@@ -198,8 +203,12 @@ export const site = {
 
   programme: {
     title: "Programme de la journée",
-    // TODO_MARIES — ex. { time: "08:00", label: "Cérémonie religieuse", icon: "mosque" }
-    steps: [] as ProgrammeStep[],
+    steps: [
+      { time: "08:30", label: "Mariage civil à la mairie de Banfora", icon: "landmark" },
+      { time: "11:00", label: "Lunch dans la famille KABRE, secteur 15, Tatana", icon: "utensils" },
+      { time: "14:30", label: "Mosquée Sako, secteur 7", icon: "mosque" },
+      { time: "15:30", label: "Djandjoba et Tchembélé", icon: "drum" },
+    ] as ProgrammeStep[],
     pending: "Le programme détaillé sera dévoilé très bientôt.",
     // PROPOSITION (optionnelle) — mettre null pour la masquer
     closing: "Qu'Allah bénisse notre union et qu'Il vous comble de bienfaits." as string | null,
@@ -245,8 +254,8 @@ export const site = {
 
   footer: {
     monogram: "A&A",
-    names: "Adama & Aïcha",
-    date: "22.12.2026",
+    names: "Adama & Aichatou",
+    date: "24.12.2026",
   },
 
   admin: {
@@ -293,10 +302,15 @@ export const site = {
   },
 
   gifts: {
-    enabled: false,
-    title: "Liste de cadeaux",
-    intro: "", // TODO_MARIES
-    items: [] as { title: string; description?: string; url?: string; linkLabel?: string }[], // TODO_MARIES
+    enabled: true,
+    title: "Cadeaux",
+    note: "Compte tenu de notre déplacement prochain à Abidjan, nous vous prions de ne pas vous encombrer de cadeaux.",
+    intro: "Pour ceux qui souhaitent nous faire plaisir, une enveloppe ou un dépôt sur notre numéro ou sur le +226 67 19 54 74 sera chaleureusement apprécié.",
+    /** Numéro pour les dépôts : affiché et copiable */
+    deposit: { label: "Dépôt", number: "22667195474", display: "+226 67 19 54 74" } as { label: string; number: string; display: string } | null,
+    copy: "Copier le numéro",
+    copied: "Numéro copié",
+    items: [] as { title: string; description?: string; url?: string; linkLabel?: string }[],
   },
 
   faq: {

@@ -1,6 +1,6 @@
 # A&A — Site de mariage
 
-Site d'invitation privé de **Gansoré Adama & Sirima Aïcha**, le **mardi 22 décembre 2026** à Abidjan.
+Site d'invitation privé de **Gansoré Adama & Sirima Aïcha**, le **jeudi 24 décembre 2026** à Banfora (Burkina Faso).
 
 Next.js 15 · Tailwind CSS v4 · Framer Motion · Lenis · Prisma + PostgreSQL (Neon) · Zod · hébergé sur Vercel.
 
@@ -29,12 +29,10 @@ Toutes ces valeurs sont dans **`content/site.ts`** (recherchez `TODO_MARIES`), s
 
 | # | Information | Où | Valeur actuelle |
 |---|---|---|---|
-| 1 | Prénoms d'affichage (ou surnoms) | `identity.groomFirstName`, `brideFirstName`, `displayNames` | Adama / Aïcha |
-| 2 | Confirmer la date et le jour | `identity.dateLong` | Mardi 22 décembre 2026 (le 22/12/2026 est bien un mardi) |
-| 3 | Cérémonie religieuse : heure, lieu, adresse, lien Maps, dress code | `events[0]` | `null` → « Horaire et lieu communiqués prochainement » |
-| 4 | Mariage civil : heure, mairie, adresse, lien Maps, dress code | `events[1]` | `null` |
-| 5 | Réception (à confirmer) | `events[2]` puis `enabled: true` | masquée |
-| 6 | Programme de la journée | `programme.steps` | vide → « Le programme détaillé sera dévoilé très bientôt » |
+| 1 | Année du mariage (le faire-part dit « 24 Décembre ») et nom complet de la mariée | `identity` | Jeudi 24 décembre 2026 · « Sirima Aichatou » |
+| 2 | Liens Google Maps (mairie de Banfora, famille KABRE, mosquée Sako) | `events[*].mapsUrl` | `null` → pas de bouton « Itinéraire » |
+| 3 | Dress code de chaque moment | `events[*].dressCode` | `null` → non affiché |
+| 4 | Lieu de « Djandjoba et Tchembélé » (si une carte doit apparaître) | `programme.steps` / `events` | présent dans le programme uniquement |
 | 7 | Dress code général (bandeau) | `dressCode` | `null` → bandeau masqué |
 | 8 | Verset ou citation (optionnel) | `hero.verse` | aucun |
 | 9 | **Date limite** des confirmations | `rsvp.text`, `rsvp.deadlineDefault` **et** variable Vercel `RSVP_DEADLINE` | Proposition : 8 décembre 2026 |
@@ -42,7 +40,6 @@ Toutes ces valeurs sont dans **`content/site.ts`** (recherchez `TODO_MARIES`), s
 | 11 | Contacts (nom + WhatsApp) | `rsvp.contacts` | vide → bloc masqué |
 | 12 | Notre histoire (texte + 1 photo) | `story` + `media.story` | désactivée |
 | 13 | Galerie (6 à 12 photos) | `gallery.enabled` + `media.gallery` | désactivée |
-| 14 | Liste de cadeaux | `gifts` | désactivée |
 | 15 | FAQ | `faq` | désactivée |
 | 16 | Photo principale du couple (hero, dans l'arche) | `media.hero` | aucune → hero typographique |
 | 17 | (Optionnel) image de partage WhatsApp | `media.ogImage` | aucune → image générée avec le monogramme |
@@ -54,8 +51,7 @@ Toutes ces valeurs sont dans **`content/site.ts`** (recherchez `TODO_MARIES`), s
 | Texte | Où |
 |---|---|
 | Bismillah « بسم الله الرحمن الرحيم — Bismillah ar-Rahman ar-Rahim » en tête du hero | `hero.bismillah.enabled` (désactivé par défaut : passer à `true` pour l'afficher) |
-| « Adama & Aïcha ont la joie de vous inviter à célébrer leur union le mardi 22 décembre 2026. » | `invitation.text` |
-| Date limite : 8 décembre 2026 | `rsvp.text` |
+| Date limite : 8 décembre 2026 (à ajuster, le mariage étant le 24) | `rsvp.text` |
 | Clôture du programme : « Qu'Allah bénisse notre union et qu'Il vous comble de bienfaits. » | `programme.closing` (mettre `null` pour la masquer) |
 | Textes de l'enveloppe : « Pour », « Touchez le sceau pour ouvrir », « Ouvrir l'invitation », « Passer » | `envelope` (`enabled: false` pour supprimer l'enveloppe) |
 

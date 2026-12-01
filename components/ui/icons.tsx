@@ -28,8 +28,23 @@ export function RingsIcon({ className, strokeWidth = 1.25 }: LucideProps) {
   );
 }
 
+/** Deux tambours (djembé / tam-tam) au trait. */
+export function DrumIcon({ className, strokeWidth = 1.25 }: LucideProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <ellipse cx="7" cy="6.5" rx="4.5" ry="1.6" />
+      <path d="M2.5 6.5 4 15.5c.3 1.6 5.7 1.6 6 0l1.5-9" />
+      <path d="M3.3 10.5 10.7 10.5M5 8l1 7.5M9 8l-1 7.5" opacity="0.6" />
+      <ellipse cx="17" cy="9" rx="4.5" ry="1.6" />
+      <path d="M12.5 9 14 19c.3 1.6 5.7 1.6 6 0L21.5 9" />
+      <path d="M15 10.5l1 8M19 10.5l-1 8" opacity="0.6" />
+    </svg>
+  );
+}
+
 const MAP = {
   mosque: MosqueIcon,
+  drum: DrumIcon,
   landmark: Landmark,
   rings: RingsIcon,
   camera: Camera,

@@ -14,6 +14,12 @@ export function formatTime(hhmm: string): string {
   return `${h.padStart(2, "0")} h ${m ?? "00"}`;
 }
 
+/** "08:30" -> "08h30" (style du faire-part) */
+export function formatTimeShort(hhmm: string): string {
+  const [h, m] = hhmm.split(":");
+  return `${h.padStart(2, "0")}h${m ?? "00"}`;
+}
+
 /** "08:00" -> ISO UTC du jour du mariage (Abidjan = UTC+0) */
 export function isoAt(hhmm: string): string {
   const [h, m] = hhmm.split(":");

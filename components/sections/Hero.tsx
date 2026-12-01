@@ -34,6 +34,14 @@ export function Hero({ phase, rsvpOpen, image }: { phase: Phase; rsvpOpen: boole
           </Reveal>
         )}
 
+        {!after && (
+          <Reveal onMount delay={0.15} y={10} className="mb-10 max-w-[30rem] md:mb-12">
+            <p className="font-display text-xl font-light italic text-champagne md:text-2xl">{hero.families.intro}</p>
+            <p className="mt-2 font-display text-[1.35rem] font-medium uppercase leading-snug tracking-[0.08em] text-pearl md:text-[1.75rem]">{hero.families.names}</p>
+            <p className="mt-2 font-display text-lg font-light italic text-pearl/85 md:text-xl">{fr(hero.families.outro)}</p>
+          </Reveal>
+        )}
+
         {hero.verse && (
           <figure className="mb-10 max-w-[40ch]">
             <Reveal as="p" onMount delay={0.2} y={10} className="font-display text-lg font-light italic leading-relaxed text-pearl/85 md:text-xl">

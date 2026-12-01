@@ -7,7 +7,7 @@ export function optionalSections(media: Media = site.media, { forceGallery = fal
   return {
     story: site.story.enabled && site.story.paragraphs.length > 0 && media.story !== null,
     gallery: (site.gallery.enabled || forceGallery) && media.gallery.length > 0,
-    gifts: site.gifts.enabled && site.gifts.items.length > 0,
+    gifts: site.gifts.enabled && (site.gifts.items.length > 0 || !!site.gifts.intro || site.gifts.deposit !== null),
     faq: site.faq.enabled && site.faq.items.length > 0,
   };
 }

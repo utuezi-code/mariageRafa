@@ -3,7 +3,7 @@
 import { m, useScroll, useSpring } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
-import { formatTime } from "@/lib/events";
+import { formatTimeShort } from "@/lib/events";
 import { hhmmToMinutes, type Phase } from "@/lib/date";
 import { fr } from "@/lib/typo";
 import { GeometricPattern } from "@/components/ui/GeometricPattern";
@@ -52,36 +52,38 @@ function Timeline({ phase }: { phase: Phase }) {
   }, [phase]);
 
   return (
-    <ol ref={listRef} className="relative mt-16 md:mt-20">
-      {/* ligne de fond + ligne dorée tracée au scroll */}
-      <span aria-hidden="true" className="absolute bottom-0 left-[1.375rem] top-0 w-px bg-champagne/15 md:left-1/2" />
+    <ol ref={listRef} className="relative mx-auto mt-16 max-w-2xl md:mt-20">
+      {/* fil doré qui relie les icônes, tracé au scroll */}
+      <span aria-hidden="true" className="absolute bottom-10 left-7 top-10 w-px bg-champagne/15 md:left-9" />
       <m.span
         aria-hidden="true"
         style={{ scaleY }}
-        className="absolute bottom-0 left-[1.375rem] top-0 w-px origin-top bg-gradient-to-b from-champagne via-gold to-gold-deep md:left-1/2"
+        className="absolute bottom-10 left-7 top-10 w-px origin-top bg-gradient-to-b from-champagne via-gold to-gold-deep md:left-9"
       />
 
       {STEPS.map((step, i) => {
         const isCurrent = i === current;
-        const right = i % 2 === 1;
         return (
-          <li key={`${step.time}-${i}`} className="relative grid grid-cols-[2.75rem_1fr] items-center gap-5 py-6 md:grid-cols-[1fr_4rem_1fr] md:gap-0 md:py-8">
-            <span className="relative z-10 col-start-1 row-start-1 flex justify-center md:col-start-2">
-              <span
-                className={`flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-700 ${
-                  isCurrent ? "animate-halo border-champagne bg-champagne text-night" : "border-gold/60 bg-night text-champagne"
-                }`}
-              >
-                <StepIcon name={step.icon} className="h-5 w-5" />
-              </span>
+          <li key={`${step.time}-${i}`} className="relative flex items-center gap-4 py-5 md:gap-7 md:py-6">
+            {/* icône */}
+            <span
+              className={`relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border transition-colors duration-700 md:h-[4.5rem] md:w-[4.5rem] ${
+                isCurrent ? "animate-halo border-champagne bg-champagne text-night" : "border-gold/60 bg-night text-champagne"
+              }`}
+            >
+              <StepIcon name={step.icon} className="h-6 w-6 md:h-8 md:w-8" />
             </span>
 
-            <Reveal y={16} className={`col-start-2 row-start-1 ${right ? "md:col-start-3 md:pl-10 md:text-left" : "md:col-start-1 md:pr-10 md:text-right"}`}>
-              <p className={`font-display text-3xl font-light md:text-4xl ${isCurrent ? "text-pearl" : "text-champagne"}`}>
-                <time dateTime={`${site.identity.weddingDay}T${step.time}`}>{formatTime(step.time)}</time>
+            <Reveal y={14} delay={i * 0.08} className="flex min-w-0 flex-1 items-center gap-4 md:gap-6">
+              {/* heure | intitulé, comme sur le faire-part */}
+              <p className={`w-[5.2rem] shrink-0 font-display text-[2rem] font-medium leading-none [font-variant-numeric:lining-nums_tabular-nums] md:w-32 md:text-5xl ${isCurrent ? "text-pearl" : "text-gold-gradient"}`}>
+                <time dateTime={`${site.identity.weddingDay}T${step.time}`}>{formatTimeShort(step.time)}</time>
               </p>
-              <p className="mt-1 text-[0.95rem] leading-snug text-pearl/85 md:text-base">{step.label}</p>
-              {isCurrent && <p className="eyebrow mt-2 !text-[0.6rem] text-champagne">{site.programme.nowLabel}</p>}
+              <span aria-hidden="true" className="h-12 w-px shrink-0 bg-gradient-to-b from-transparent via-champagne/70 to-transparent md:h-14" />
+              <div className="min-w-0">
+                <p className="text-[0.98rem] font-medium leading-snug text-pearl md:text-lg">{step.label}</p>
+                {isCurrent && <p className="eyebrow mt-2 !text-[0.6rem] text-champagne">{site.programme.nowLabel}</p>}
+              </div>
             </Reveal>
           </li>
         );
