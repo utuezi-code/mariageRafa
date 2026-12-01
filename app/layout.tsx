@@ -1,23 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
 import localFont from "next/font/local";
 import { site } from "@/content/site";
 import { Providers } from "@/components/ui/Providers";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "500"],
-  style: ["normal", "italic"],
+// Polices hébergées dans le dépôt (assets/fonts) : aucun appel à Google Fonts pendant le build,
+// qui échouait parfois sur Vercel. Sous-ensemble latin (accents français inclus).
+const cormorant = localFont({
+  src: [
+    { path: "../assets/fonts/cormorant-garamond-latin-300-normal.woff2", weight: "300", style: "normal" },
+    { path: "../assets/fonts/cormorant-garamond-latin-300-italic.woff2", weight: "300", style: "italic" },
+    { path: "../assets/fonts/cormorant-garamond-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../assets/fonts/cormorant-garamond-latin-500-italic.woff2", weight: "500", style: "italic" },
+  ],
   variable: "--font-cormorant",
   display: "swap",
+  fallback: ["Georgia", "serif"],
 });
 
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const manrope = localFont({
+  src: [
+    { path: "../assets/fonts/manrope-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../assets/fonts/manrope-latin-500-normal.woff2", weight: "500", style: "normal" },
+  ],
   variable: "--font-manrope",
   display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
 // Amiri réduite aux seuls glyphes de « بسم الله الرحمن الرحيم » (17 Ko au lieu de 108 Ko).
@@ -32,10 +40,22 @@ const amiri = localFont({
 
 // URL absolue pour l'image de partage : domaine de production en priorité (les URL de preview Vercel sont protégées).
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || (host ? `https://${host}` : "http://localhost:3000");
+// Tolère une adresse saisie sans « https:// » ou avec une barre finale ; sinon, retombe sur l'URL Vercel.
+function resolveSiteUrl(): URL {
+  const fallback = host ? `https://${host}` : "http://localhost:3000";
+  const raw = (process.env.NEXT_PUBLIC_SITE_URL || "").trim().replace(/\/+$/, "");
+  if (!raw) return new URL(fallback);
+  try {
+    return new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
+  } catch {
+    console.warn(`NEXT_PUBLIC_SITE_URL invalide (« ${raw} ») : utilisation de ${fallback}`);
+    return new URL(fallback);
+  }
+}
+const siteUrl = resolveSiteUrl();
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: siteUrl,
   title: site.meta.title,
   description: site.meta.description,
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
